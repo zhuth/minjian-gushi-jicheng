@@ -2,7 +2,7 @@
 
 从 jindai 文献库的 31 卷《中国民间故事集成》全文里，程序化抽取每篇故事标题括号所记的**流传地区**（县级地名），做 OCR 误字与行政区划变更校正，并做成交互式地图。
 
-👉 **在线地图**：https://zhuth.github.io/minjian-gushi-jicheng/
+👉 **在线地图**：https://zhu.tianhua.me/minjian-gushi-jicheng/ （GitHub Pages；源码仓库 https://github.com/zhuth/minjian-gushi-jicheng ）
 
 ## 数据速览
 
