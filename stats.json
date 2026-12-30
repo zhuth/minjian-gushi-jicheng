@@ -1,0 +1,201 @@
+{
+  "stats": [
+    {
+      "vol": "上海",
+      "paras": 13052,
+      "stories": 1616,
+      "with_place": 1432
+    },
+    {
+      "vol": "云南1",
+      "paras": 6849,
+      "stories": 540,
+      "with_place": 293
+    },
+    {
+      "vol": "云南2",
+      "paras": 6287,
+      "stories": 652,
+      "with_place": 354
+    },
+    {
+      "vol": "北京",
+      "paras": 4378,
+      "stories": 631,
+      "with_place": 585
+    },
+    {
+      "vol": "吉林",
+      "paras": 4178,
+      "stories": 641,
+      "with_place": 576
+    },
+    {
+      "vol": "四川1",
+      "paras": 4784,
+      "stories": 584,
+      "with_place": 524
+    },
+    {
+      "vol": "四川2",
+      "paras": 3967,
+      "stories": 445,
+      "with_place": 386
+    },
+    {
+      "vol": "天津",
+      "paras": 7114,
+      "stories": 567,
+      "with_place": 550
+    },
+    {
+      "vol": "宁夏",
+      "paras": 3598,
+      "stories": 499,
+      "with_place": 465
+    },
+    {
+      "vol": "安徽",
+      "paras": 10713,
+      "stories": 865,
+      "with_place": 746
+    },
+    {
+      "vol": "山东",
+      "paras": 7602,
+      "stories": 690,
+      "with_place": 584
+    },
+    {
+      "vol": "山西",
+      "paras": 5367,
+      "stories": 624,
+      "with_place": 604
+    },
+    {
+      "vol": "广东",
+      "paras": 8758,
+      "stories": 983,
+      "with_place": 951
+    },
+    {
+      "vol": "广西",
+      "paras": 7036,
+      "stories": 461,
+      "with_place": 441
+    },
+    {
+      "vol": "新疆1",
+      "paras": 8929,
+      "stories": 596,
+      "with_place": 553
+    },
+    {
+      "vol": "新疆2",
+      "paras": 10199,
+      "stories": 454,
+      "with_place": 391
+    },
+    {
+      "vol": "江苏",
+      "paras": 4221,
+      "stories": 620,
+      "with_place": 551
+    },
+    {
+      "vol": "江西",
+      "paras": 6157,
+      "stories": 526,
+      "with_place": 505
+    },
+    {
+      "vol": "河北",
+      "paras": 7541,
+      "stories": 598,
+      "with_place": 584
+    },
+    {
+      "vol": "河南",
+      "paras": 3477,
+      "stories": 589,
+      "with_place": 552
+    },
+    {
+      "vol": "浙江",
+      "paras": 4342,
+      "stories": 732,
+      "with_place": 681
+    },
+    {
+      "vol": "海南",
+      "paras": 4601,
+      "stories": 504,
+      "with_place": 456
+    },
+    {
+      "vol": "湖北",
+      "paras": 5277,
+      "stories": 697,
+      "with_place": 672
+    },
+    {
+      "vol": "湖南",
+      "paras": 6899,
+      "stories": 695,
+      "with_place": 678
+    },
+    {
+      "vol": "甘肃",
+      "paras": 4062,
+      "stories": 481,
+      "with_place": 417
+    },
+    {
+      "vol": "福建",
+      "paras": 4288,
+      "stories": 575,
+      "with_place": 542
+    },
+    {
+      "vol": "西藏",
+      "paras": 6942,
+      "stories": 507,
+      "with_place": 457
+    },
+    {
+      "vol": "贵州",
+      "paras": 6476,
+      "stories": 612,
+      "with_place": 588
+    },
+    {
+      "vol": "辽宁",
+      "paras": 4207,
+      "stories": 344,
+      "with_place": 324
+    },
+    {
+      "vol": "陕西",
+      "paras": 3369,
+      "stories": 576,
+      "with_place": 563
+    },
+    {
+      "vol": "青海",
+      "paras": 8800,
+      "stories": 675,
+      "with_place": 664
+    }
+  ],
+  "how": {
+    "采录地点": 3282,
+    "篇首地名": 804,
+    "标题括号": 12215,
+    "讲述者地址": 1366,
+    "流传地区": 2
+  },
+  "total": 19579,
+  "with_place": 17669,
+  "sample_n": 200,
+  "sample_with_place": 183
+}
