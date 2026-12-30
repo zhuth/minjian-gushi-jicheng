@@ -312,6 +312,9 @@ window.addEventListener('resize', () => chart.resize());
 </script>
 </body></html>'''
 
+open(f'{D}/map_template.html', 'w', encoding='utf-8').write(html)
+LINK = '<p style="margin:8px 0 0;font-size:13px"><a href="地图_流传地区分布_历史地名版.html" style="color:#2b6cb0">→ 历史地名版（只修 OCR 错字、不并区：黄浦区 92 / 南市区 39 / 卢湾区 24 分列）</a></p>\n  <div class="kpis" id="kpis"></div>'
+html = html.replace('<div class="kpis" id="kpis"></div>', LINK)
 html = html.replace('__ECHARTS__', echarts_js)
 html = html.replace('__GEO__', json.dumps(geo, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
