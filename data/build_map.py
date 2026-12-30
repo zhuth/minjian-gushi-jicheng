@@ -5,6 +5,7 @@ D = f'{BASE}/data'
 
 # ---- 省级边界（简化到 2 位小数）----
 geo = json.load(open(f'{D}/100000_full.json'))
+GEO_RAW = json.loads(json.dumps(geo))     # 校验用未简化边界
 
 
 def roundcoords(o, nd=2):
@@ -23,12 +24,48 @@ geo['features'] = [f for f in geo['features'] if f['properties'].get('name') not
 # 保留南海诸岛也可，但去掉以减少体积；改为保留注记
 
 st = json.load(open(f'{D}/stats_liu.json'))
-centers = json.load(open(f'{D}/all_centers.json'))
+scoped = json.load(open(f'{D}/all_centers_prov.json'))   # "省||名称" -> 中心点（省内解析，避免跨省同名串位）
+centers = json.load(open(f'{D}/all_centers.json'))       # 仅作兜底
 stories = json.load(open(f'{D}/stories_liu.json'))
 
 # 补充少量 map 中心点
 centers.setdefault('重庆市', [106.5516, 29.563])
 centers['米林市'] = centers.get('米林县', [94.213, 29.216])
+scoped.setdefault('重庆市||重庆市', [106.5516, 29.563])
+scoped.setdefault('西藏自治区||米林市', centers.get('米林县', [94.213, 29.216]))
+
+
+# ---- 点在省内校验（射线法）----
+def _in_ring(x, y, ring):
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / (yj - yi) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def in_feature(x, y, feat):
+    geom = feat['geometry']
+    if geom['type'] == 'Polygon':
+        polys = [geom['coordinates']]
+    else:
+        polys = geom['coordinates']
+    for poly in polys:
+        if _in_ring(x, y, poly[0]):          # 只看外环
+            return True
+    return False
+
+
+def in_province(x, y, provname):
+    for f in GEO_RAW['features']:
+        if f['properties'].get('name') == provname:
+            return in_feature(x, y, f)
+    return True                              # 边界数据缺该省时不做否决
 
 # ---- 每县示例篇名（最多 3 条）----
 ex = collections.defaultdict(list)
@@ -37,10 +74,15 @@ for s in stories:
     if len(ex[k]) < 3 and s['title']:
         ex[k].append(s['title'][:18])
 
-counties = []
+counties, dropped, outside = [], [], []
 for c in st['by_county']:
-    pt = centers.get(c['county'])
+    key = f"{c['prov']}||{c['county']}"
+    pt = scoped.get(key) or centers.get(c['county'])
     if not pt:
+        dropped.append((c['prov'], c['county'], 'no-center'))
+        continue
+    if not in_province(pt[0], pt[1], c['prov']):
+        outside.append((c['prov'], c['county'], c['n'], pt))
         continue
     counties.append({
         'n': c['county'], 'p': c['prov'], 'c': c['city'], 'v': c['n'],
@@ -48,6 +90,7 @@ for c in st['by_county']:
     })
 provs = [{'name': p['name'], 'v': p['n']} for p in st['by_prov']]
 print('provinces', len(provs), 'counties with points', len(counties))
+print('dropped(no center)', len(dropped), 'outside-province dropped', len(outside), outside[:10])
 
 data = {
     'total': st['total'], 'vols': 31,

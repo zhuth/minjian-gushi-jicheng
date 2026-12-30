@@ -1,6 +1,26 @@
 import json, gzip, collections, csv, os
 BASE = '/mnt/repo/workspace/Drafts/民间故事集成_出处地名'
 
+# 用 pca 校正 city 字段（直辖市归「市辖区」；地级市名自身作 city）
+pca = json.load(open(f'{BASE}/data/pca-code.json'))
+_c2city, _cities = {}, {}
+for _p in pca:
+    _s = set()
+    for _c in _p.get('children') or []:
+        _s.add(_c['name'])
+        for _a in _c.get('children') or []:
+            _c2city[(_p['name'], _a['name'])] = _c['name']
+    _cities[_p['name']] = _s
+
+
+def fix_city(prov, canon, city):
+    if (prov, canon) in _c2city:
+        c = _c2city[(prov, canon)]
+        return '市辖区' if prov in ('北京市', '天津市', '上海市', '重庆市') else c
+    if canon in _cities.get(prov, set()):
+        return canon
+    return city or ''
+
 rows = json.load(open(f'{BASE}/data/correction_table.json'))
 
 # 3) 细化「简称补全」标签：县→区/市 的归「区划沿革(撤县设区/市)」
@@ -38,7 +58,8 @@ for s in d:
     out.append({
         'uid': s['uid'], 'vol': s['vol'], 'title': s['title'] or '', 'pagenum': s['pagenum'] or '',
         'orig': e['place'], 'canon': r['canon'] if r else e['place'],
-        'city': (r or {}).get('city') or '', 'prov': (r or {}).get('prov') or '',
+        'city': fix_city((r or {}).get('prov') or '', r['canon'] if r else e['place'], (r or {}).get('city') or ''),
+        'prov': (r or {}).get('prov') or '',
         'method': (r or {}).get('method') or '未匹配',
     })
 with open(f'{BASE}/逐篇_流传地区地名.csv', 'w', newline='', encoding='utf-8-sig') as f:
@@ -64,3 +85,14 @@ stats = {
     'by_county': [{'prov': k[0], 'city': k[1], 'county': k[2], 'n': v} for k, v in county_c.most_common()],
 }
 json.dump(stats, open(f'{BASE}/data/stats_liu.json', 'w'), ensure_ascii=False, indent=1)
+
+# ---- 3b. 统计 CSV ----
+with open(f'{BASE}/统计_按省.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    w = csv.writer(f); w.writerow(['省', '篇数'])
+    for x in stats['by_prov']: w.writerow([x['name'], x['n']])
+with open(f'{BASE}/统计_按地市.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    w = csv.writer(f); w.writerow(['省', '地市', '篇数'])
+    for x in stats['by_city']: w.writerow([x['prov'], x['city'], x['n']])
+with open(f'{BASE}/统计_按县级.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    w = csv.writer(f); w.writerow(['省', '地市', '县级单元', '篇数'])
+    for x in stats['by_county']: w.writerow([x['prov'], x['city'], x['county'], x['n']])
